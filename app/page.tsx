@@ -113,7 +113,7 @@ export default function Home() {
         </div>
         <div className="hero-index"><span>01 / 04</span><span className="index-rule"/></div>
         <div className="hero-scroll"><span>SCROLL TO EXPLORE</span><span className="scroll-line"/></div>
-        <div className="hero-coordinate">59°19' N&nbsp; 18°04' E</div>
+        <div className="hero-coordinate">INDEPENDENT / GLOBAL</div>
       </section>
 
       <section className="intro-section section-pad" id="about">
@@ -140,12 +140,12 @@ export default function Home() {
 
       <section className="manifesto-section">
         <div className="manifesto-glow"/>
-        <div className="manifesto-inner"><span className="manifesto-label"><Zap size={14}/> OUR PRINCIPLE</span><motion.p initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9}}>Technology should not just be impressive.<br/><span>It should make a difference.</span></motion.p><div className="manifesto-foot"><span>OPENMINDE AI / EST. 2026</span><span>BUILT FOR WHAT'S NEXT <ArrowUpRight size={13}/></span></div></div>
+        <div className="manifesto-inner"><span className="manifesto-label"><Zap size={14}/> OUR PRINCIPLE</span><motion.p initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9}}>Technology should not just be impressive.<br/><span>It should make a difference.</span></motion.p><div className="manifesto-foot"><span>OPENMINDE AI / INDEPENDENT</span><span>BUILT FOR WHAT'S NEXT <ArrowUpRight size={13}/></span></div></div>
       </section>
 
       <section className="contact-section section-pad" id="contact">
         <div className="section-kicker"><span>04</span><span className="kicker-line"/><span>GET IN TOUCH</span></div>
-        <div className="contact-content"><div><span className="contact-overline">HAVE AN IDEA?</span><h2>Let's build<br/><span className="gradient-text">what's next.</span></h2></div><MagneticLink href="mailto:hello@openminde.ai" className="contact-button"><span>Start a conversation</span><ArrowUpRight size={22}/></MagneticLink></div>
+        <div className="contact-content"><div><span className="contact-overline">HAVE AN IDEA?</span><h2>Let's build<br/><span className="gradient-text">what's next.</span></h2></div><MagneticLink href="https://github.com/yazoniplay" target="_blank" rel="noreferrer" className="contact-button"><span>Start a conversation</span><ArrowUpRight size={22}/></MagneticLink></div>
       </section>
       <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-symbol"><span/><span/><span/></span><span>openminde<span className="brand-ai">.ai</span></span></a><span>INDEPENDENT BY NATURE. INTELLIGENT BY DESIGN.</span><a href="https://github.com/yazoniplay" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a><span>© 2026 OPENMINDE AI</span></footer>
     </main>
