@@ -1,0 +1,1 @@
+# OpenMinde-AI-portfolio
