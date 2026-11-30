@@ -72,7 +72,7 @@ export default function Home() {
   const [menuOpen,setMenuOpen]=useState(false);
   const [active,setActive]=useState("home");
   const { scrollYProgress }=useScroll();
-  const progress=useTransform(scrollYProgress,[0,1],[0,100]);
+  const scaleX=useTransform(scrollYProgress,[0,1],[0,1]);
   useEffect(()=>{
     const ids=["home","about","capabilities","work","contact"];
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id);}),{rootMargin:"-35% 0px -55% 0px"});
@@ -82,7 +82,7 @@ export default function Home() {
   const closeMenu=()=>setMenuOpen(false);
   return (
     <main>
-      <motion.div className="scroll-progress" style={{scaleX:useTransform(progress,v=>v/100)}} />
+      <motion.div className="scroll-progress" style={{scaleX}} />
       <header className="site-header">
         <a className="brand" href="#home" aria-label="OpenMinde AI home"><span className="brand-symbol"><span/><span/><span/></span><span>openminde<span className="brand-ai">.ai</span></span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
