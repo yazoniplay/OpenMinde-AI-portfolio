@@ -3,42 +3,52 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Cpu,
-  Layers3, Menu, MonitorSmartphone, X
+  ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Code2,
+  GraduationCap, Menu, PanelsTopLeft, Smartphone, X
 } from "lucide-react";
 
 const projects = [
   {
     name: "Nour",
-    category: "Consumer technology",
-    description: "A phone concept and the beginning of a wider mobile technology brand.",
-    icon: MonitorSmartphone,
-    number: "01",
-    stage: "Concept / development",
+    type: "Mobile technology",
+    description: "A new phone concept, with a product identity and a wider vision for mobile technology.",
+    icon: Smartphone,
+    accent: "project-turquoise",
+    mark: "N",
   },
   {
     name: "SnapStudy",
-    category: "Learning software",
-    description: "A study product built around active learning, practice, and useful feedback.",
-    icon: BrainCircuit,
-    number: "02",
-    stage: "Product development",
+    type: "Learning platform",
+    description: "Tools that make studying more active: understand a topic, practise it, and track progress.",
+    icon: GraduationCap,
+    accent: "project-blue",
+    mark: "S",
   },
   {
     name: "Vitreous",
-    category: "Desktop software",
-    description: "A browser project focused on a deliberate interface and everyday utility.",
-    icon: Layers3,
-    number: "03",
-    stage: "Product development",
+    type: "Desktop software",
+    description: "A browser experience shaped around focus, useful controls, and considered interface design.",
+    icon: PanelsTopLeft,
+    accent: "project-navy",
+    mark: "V",
   },
 ];
 
-const disciplines = [
-  { icon: BrainCircuit, title: "Applied AI", detail: "Building practical AI features and experiments." },
-  { icon: Code2, title: "Software", detail: "Designing and engineering digital products." },
-  { icon: Cpu, title: "Technology", detail: "Exploring devices, systems, and new interfaces." },
+const capabilities = [
+  { icon: BrainCircuit, title: "Artificial intelligence", text: "Useful AI features, intelligent tools, and experiments with a clear purpose." },
+  { icon: Code2, title: "Software & products", text: "From first sketch to working software, built with care for the details." },
+  { icon: Smartphone, title: "Technology", text: "Exploring the devices and digital experiences people use every day." },
 ];
+
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 42 42" role="img" aria-label="OpenMinde symbol">
+      <path d="M25.8 5.5H16A15.5 15.5 0 0 0 16 36.5h9.8" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+      <path d="M16.2 14.2h9.6a6.8 6.8 0 0 1 0 13.6h-9.6" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+      <path d="M21 21h15" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,114 +56,100 @@ export default function Home() {
 
   return (
     <main>
-      <header className="header">
-        <a className="wordmark" href="#top" aria-label="OpenMinde AI home">
-          <span className="wordmark-symbol">O<span>M</span></span>
-          <span>OPENMINDE <span className="wordmark-ai">AI</span></span>
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="OpenMinde AI home">
+          <BrandMark />
+          <span>openminde<span className="brand-ai">.ai</span></span>
         </a>
-        <nav className="nav" aria-label="Main navigation">
-          <a href="#company">Company</a>
-          <a href="#work">Projects</a>
-          <a href="#approach">Approach</a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Our work</a>
+          <a href="#capabilities">What we do</a>
         </nav>
-        <a className="header-link" href="#contact">Contact <ArrowUpRight size={15} /></a>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        <a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
+        <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </header>
 
       <AnimatePresence>
-        {menuOpen && (
-          <motion.nav className="mobile-nav" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} aria-label="Mobile navigation">
-            {[["#company", "Company"], ["#work", "Projects"], ["#approach", "Approach"], ["#contact", "Contact"]].map(([href, label]) => (
-              <a href={href} key={href} onClick={closeMenu}>{label}<ArrowUpRight size={16} /></a>
-            ))}
-          </motion.nav>
-        )}
+        {menuOpen && <motion.nav className="mobile-menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+          {[["#about", "About"], ["#projects", "Our work"], ["#capabilities", "What we do"], ["#contact", "Contact"]].map(([href, label]) => <a key={href} href={href} onClick={closeMenu}>{label}<ArrowUpRight size={17} /></a>)}
+        </motion.nav>}
       </AnimatePresence>
 
-      <section className="hero" id="top">
-        <div className="hero-meta"><span>INDEPENDENT TECHNOLOGY COMPANY</span><span>EST. 2026</span></div>
-        <div className="hero-main">
-          <h1>We make<br /><span>technology</span><br />make sense.</h1>
-          <div className="hero-aside">
-            <div className="hero-rule" />
-            <p>OpenMinde is a small, independent team building software, AI experiments, and products of our own.</p>
-            <a href="#work" className="round-link" aria-label="Explore projects"><ArrowDownRight size={23} /></a>
+      <section className="hero" id="home">
+        <div className="hero-topline"><span>Independent AI & technology company</span><span className="location-mark"><span /> Sweden · Building worldwide</span></div>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-line" /> A curious team. A bigger horizon.</p>
+            <h1>Ideas into<br /><span className="serif-accent">something</span><br />real.</h1>
+            <p className="hero-description">We create software, explore AI, and build technology with a point of view.</p>
+            <a className="hero-button" href="#projects">Explore what we’re building <ArrowDown size={17} /></a>
+          </div>
+          <div className="hero-art" aria-label="OpenMinde visual identity">
+            <div className="art-glow" />
+            <div className="art-grid" />
+            <div className="art-orbit orbit-one" />
+            <div className="art-orbit orbit-two" />
+            <div className="art-core"><BrandMark /><span>OPEN<br />MINDE</span></div>
+            <div className="art-caption"><span>Curiosity, engineered.</span><span>OM / 2026</span></div>
+            <div className="art-tag tag-top">AI <span>+</span> SOFTWARE</div>
+            <div className="art-tag tag-bottom">MADE TO MATTER <ArrowUpRight size={13} /></div>
           </div>
         </div>
-        <div className="hero-bottom"><span>THINK CLEARLY. BUILD USEFULLY.</span><span>SWEDEN · WORKING EVERYWHERE</span></div>
+        <div className="hero-bottomline"><span>We build with intention.</span><span>Scroll to discover <ArrowDown size={14} /></span></div>
       </section>
 
-      <section className="company section" id="company">
-        <div className="section-label"><span>01</span> / THE COMPANY</div>
-        <div className="company-grid">
-          <h2>Small team.<br /><span>Long horizon.</span></h2>
-          <div className="company-copy">
-            <p className="lead">We are building OpenMinde one product, one skill, and one honest iteration at a time.</p>
-            <p>Our work spans AI, software, and consumer technology. We care about the details behind the interface as much as the experience in front of it.</p>
+      <section className="intro-section" id="about">
+        <div className="intro-kicker">A different kind of technology company</div>
+        <div className="intro-content">
+          <h2>Not here to chase<br />the <span className="serif-accent">next big thing.</span></h2>
+          <div className="intro-text">
+            <p className="intro-lead">We’re here to make it.</p>
+            <p>OpenMinde is an independent team exploring the intersection of AI, software, and consumer technology. We turn questions into prototypes, prototypes into products, and every project into a chance to get better.</p>
+            <a className="text-link" href="#capabilities">Meet our approach <ArrowRight size={17} /></a>
           </div>
         </div>
-        <div className="discipline-list">
-          {disciplines.map(({ icon: Icon, title, detail }, index) => (
-            <article className="discipline" key={title}>
-              <span className="discipline-number">0{index + 1}</span>
-              <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{detail}</p>
-              <ArrowUpRight className="discipline-arrow" size={17} />
-            </article>
-          ))}
-        </div>
       </section>
 
-      <section className="work section" id="work">
-        <div className="section-label"><span>02</span> / WORK IN PROGRESS</div>
-        <div className="work-heading">
-          <h2>Made here.<br /><span>Still becoming.</span></h2>
-          <p>These are active directions—not a catalogue of finished products. We show the work as it is.</p>
+      <section className="projects-section" id="projects">
+        <div className="section-heading">
+          <div><p className="eyebrow"><span className="eyebrow-line" /> Our work</p><h2>Built from<br /><span className="serif-accent">curiosity.</span></h2></div>
+          <p>Different ideas. One shared belief: technology should feel thoughtfully made.</p>
         </div>
-        <div className="project-list">
+        <div className="project-grid">
           {projects.map(({ icon: Icon, ...project }) => (
-            <article className="project" key={project.number}>
-              <span className="project-number">{project.number}</span>
-              <div className="project-icon"><Icon size={25} strokeWidth={1.5} /></div>
-              <div className="project-copy">
-                <span className="project-category">{project.category}</span>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
+            <article className={`project-card ${project.accent}`} key={project.name}>
+              <div className="project-visual">
+                <div className="project-visual-top"><span>{project.type}</span><Icon size={19} strokeWidth={1.7} /></div>
+                <div className="project-glyph">{project.mark}</div>
+                <div className="project-visual-bottom"><span>OPENMINDE LAB</span><span>IN DEVELOPMENT</span></div>
               </div>
-              <span className="project-stage">{project.stage}</span>
-              <ArrowUpRight className="project-arrow" size={20} />
+              <div className="project-info"><div><h3>{project.name}</h3><p>{project.description}</p></div><span className="project-link" aria-hidden="true"><ArrowUpRight size={19} /></span></div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="approach section" id="approach">
-        <div className="section-label"><span>03</span> / HOW WE WORK</div>
-        <div className="approach-content">
-          <p className="approach-index">A WORKING PRINCIPLE</p>
-          <h2>Less theatre.<br /><span>More substance.</span></h2>
-          <p className="approach-description">We would rather ship something useful, learn from it, and improve it than decorate an idea and call it progress.</p>
-        </div>
-        <div className="approach-foot"><span>OPENMINDE AI</span><span>INDEPENDENT BY DESIGN</span></div>
-      </section>
-
-      <section className="contact section" id="contact">
-        <div className="section-label"><span>04</span> / CONTACT</div>
-        <div className="contact-row">
-          <h2>Have something<br />worth building?</h2>
-          <a className="contact-link" href="https://github.com/yazoniplay" target="_blank" rel="noreferrer">
-            <span>Find us on GitHub</span><ArrowUpRight size={21} />
-          </a>
+      <section className="capabilities-section" id="capabilities">
+        <div className="capabilities-head"><p className="eyebrow"><span className="eyebrow-line" /> What we do</p><h2>Think broadly.<br /><span className="serif-accent">Build precisely.</span></h2><p className="capabilities-intro">Our interests are wide. Our standard is simple: make it useful, make it work, make it better.</p></div>
+        <div className="capability-list">
+          {capabilities.map(({ icon: Icon, title, text }) => <article className="capability" key={title}><div className="capability-icon"><Icon size={23} strokeWidth={1.65} /></div><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight className="capability-arrow" size={18} /></article>)}
         </div>
       </section>
 
-      <footer className="footer">
-        <a className="wordmark footer-mark" href="#top"><span className="wordmark-symbol">O<span>M</span></span><span>OPENMINDE <span className="wordmark-ai">AI</span></span></a>
-        <span>© 2026 OPENMINDE AI</span>
-        <a href="#top">BACK TO TOP <ArrowUpRight size={13} /></a>
+      <section className="closing-section" id="contact">
+        <div className="closing-pattern" />
+        <p className="eyebrow"><span className="eyebrow-line" /> Open minds. Open possibilities.</p>
+        <h2>Let’s make<br /><span className="serif-accent">something matter.</span></h2>
+        <a className="closing-button" href="https://github.com/yazoniplay" target="_blank" rel="noreferrer">Connect with our team <ArrowUpRight size={18} /></a>
+      </section>
+
+      <footer className="site-footer">
+        <a className="brand footer-brand" href="#home"><BrandMark /><span>openminde<span className="brand-ai">.ai</span></span></a>
+        <span>Independent by nature. Built with intention.</span>
+        <a href="#home">Back to top ↑</a>
       </footer>
     </main>
   );
