@@ -14,7 +14,6 @@ const projects = [
     description: "A new phone concept, with a product identity and a wider vision for mobile technology.",
     icon: Smartphone,
     accent: "project-turquoise",
-    mark: "N",
   },
   {
     name: "SnapStudy",
@@ -22,7 +21,6 @@ const projects = [
     description: "Tools that make studying more active: understand a topic, practise it, and track progress.",
     icon: GraduationCap,
     accent: "project-blue",
-    mark: "S",
   },
   {
     name: "Vitreous",
@@ -30,7 +28,6 @@ const projects = [
     description: "A browser experience shaped around focus, useful controls, and considered interface design.",
     icon: PanelsTopLeft,
     accent: "project-navy",
-    mark: "V",
   },
 ];
 
@@ -123,7 +120,7 @@ export default function Home() {
             <article className={`project-card ${project.accent}`} key={project.name}>
               <div className="project-visual">
                 <div className="project-visual-top"><span>{project.type}</span><Icon size={19} strokeWidth={1.7} /></div>
-                <div className="project-glyph">{project.mark}</div>
+                <Icon className="project-glyph-icon" size={142} strokeWidth={1.15} aria-hidden="true" />
                 <div className="project-visual-bottom"><span>OPENMINDE LAB</span><span>IN DEVELOPMENT</span></div>
               </div>
               <div className="project-info"><div><h3>{project.name}</h3><p>{project.description}</p></div><span className="project-link" aria-hidden="true"><ArrowUpRight size={19} /></span></div>
