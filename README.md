@@ -1,4 +1,5 @@
 # OpenMinde AI — Portfolio
+say wallahi bro
 
 A futuristic, responsive portfolio for OpenMinde AI, built with Next.js, React, TypeScript, Framer Motion, and custom CSS.
 
