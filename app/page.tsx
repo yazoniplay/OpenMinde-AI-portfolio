@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Atom, BrainCircuit, Command, Cpu, Menu, Orbit, Plus, Sparkles, X, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Atom, BrainCircuit, Cpu, Menu, Orbit, Plus, Sparkles, X, Zap } from "lucide-react";
 
 const projects = [
   { number: "01", name: "OpenMinde Core", type: "AI infrastructure", description: "A foundation for intelligent workflows, orchestration, and connected systems.", status: "IN DEVELOPMENT", mark: "◎" },
@@ -145,7 +145,7 @@ export default function Home() {
 
       <section className="contact-section section-pad" id="contact">
         <div className="section-kicker"><span>04</span><span className="kicker-line"/><span>GET IN TOUCH</span></div>
-        <div className="contact-content"><div><span className="contact-overline">HAVE AN IDEA?</span><h2>Let’s build<br/><span className="gradient-text">what's next.</span></h2></div><MagneticLink href="https://github.com/yazoniplay" target="_blank" rel="noreferrer" className="contact-button"><span>Start a conversation</span><ArrowUpRight size={22}/></MagneticLink></div>
+        <div className="contact-content"><div><span className="contact-overline">HAVE AN IDEA?</span><h2>Let’s build<br/><span className="gradient-text">what’s next.</span></h2></div><MagneticLink href="https://github.com/yazoniplay" target="_blank" rel="noreferrer" className="contact-button"><span>Start a conversation</span><ArrowUpRight size={22}/></MagneticLink></div>
       </section>
       <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-symbol"><span/><span/><span/></span><span>openminde<span className="brand-ai">.ai</span></span></a><span>INDEPENDENT BY NATURE. INTELLIGENT BY DESIGN.</span><a href="https://github.com/yazoniplay" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a><span>© 2026 OPENMINDE AI</span></footer>
     </main>
