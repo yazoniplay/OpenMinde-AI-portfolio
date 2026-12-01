@@ -88,7 +88,7 @@ export default function Home() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {[["about","About"],["capabilities","Capabilities"],["work","Selected work"]].map(([id,label])=><a key={id} href={`#${id}`} className={active===id?"nav-active":""}>{label}</a>)}
         </nav>
-        <MagneticLink href="#contact" className="header-cta">Let's talk <ArrowUpRight size={15}/></MagneticLink>
+        <MagneticLink href="#contact" className="header-cta">Let’s talk <ArrowUpRight size={15}/></MagneticLink>
         <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?"Close menu":"Open menu"}>{menuOpen?<X/>:<Menu/>}</button>
       </header>
       <AnimatePresence>{menuOpen&&<motion.div className="mobile-menu" initial={{opacity:0,y:-12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}}>{[["about","About"],["capabilities","Capabilities"],["work","Selected work"],["contact","Contact"]].map(([id,label])=><a key={id} href={`#${id}`} onClick={closeMenu}>{label}<ArrowUpRight size={17}/></a>)}</motion.div>}</AnimatePresence>
@@ -119,7 +119,7 @@ export default function Home() {
       <section className="intro-section section-pad" id="about">
         <div className="section-kicker"><span>01</span><span className="kicker-line"/><span>WHO WE ARE</span></div>
         <div className="intro-layout">
-          <motion.h2 className="intro-heading" initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.8}}>The future isn't<br/>something we <span className="muted-text">wait for.</span><br/><span className="gradient-text">It's something we build.</span></motion.h2>
+          <motion.h2 className="intro-heading" initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.8}}>The future isn’t<br/>something we <span className="muted-text">wait for.</span><br/><span className="gradient-text">It’s something we build.</span></motion.h2>
           <motion.div className="intro-copy" initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.8,delay:.15}}><p>OpenMinde AI is an independent AI and technology company focused on building useful, intelligent products and systems.</p><p>We bring ideas, engineering, and experimentation together — moving from what could be to what works.</p><a href="#capabilities" className="underlined-link">What drives us <ArrowUpRight size={15}/></a></motion.div>
         </div>
         <div className="signal-strip"><div><span className="signal-number">01</span><span>THINK DEEPLY</span></div><div><span className="signal-number">02</span><span>BUILD BOLDLY</span></div><div><span className="signal-number">03</span><span>MOVE FORWARD</span></div><div className="signal-orbit"><Orbit size={23}/></div></div>
@@ -140,12 +140,12 @@ export default function Home() {
 
       <section className="manifesto-section">
         <div className="manifesto-glow"/>
-        <div className="manifesto-inner"><span className="manifesto-label"><Zap size={14}/> OUR PRINCIPLE</span><motion.p initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9}}>Technology should not just be impressive.<br/><span>It should make a difference.</span></motion.p><div className="manifesto-foot"><span>OPENMINDE AI / INDEPENDENT</span><span>BUILT FOR WHAT'S NEXT <ArrowUpRight size={13}/></span></div></div>
+        <div className="manifesto-inner"><span className="manifesto-label"><Zap size={14}/> OUR PRINCIPLE</span><motion.p initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9}}>Technology should not just be impressive.<br/><span>It should make a difference.</span></motion.p><div className="manifesto-foot"><span>OPENMINDE AI / INDEPENDENT</span><span>BUILT FOR WHAT’S NEXT <ArrowUpRight size={13}/></span></div></div>
       </section>
 
       <section className="contact-section section-pad" id="contact">
         <div className="section-kicker"><span>04</span><span className="kicker-line"/><span>GET IN TOUCH</span></div>
-        <div className="contact-content"><div><span className="contact-overline">HAVE AN IDEA?</span><h2>Let's build<br/><span className="gradient-text">what's next.</span></h2></div><MagneticLink href="https://github.com/yazoniplay" target="_blank" rel="noreferrer" className="contact-button"><span>Start a conversation</span><ArrowUpRight size={22}/></MagneticLink></div>
+        <div className="contact-content"><div><span className="contact-overline">HAVE AN IDEA?</span><h2>Let’s build<br/><span className="gradient-text">what's next.</span></h2></div><MagneticLink href="https://github.com/yazoniplay" target="_blank" rel="noreferrer" className="contact-button"><span>Start a conversation</span><ArrowUpRight size={22}/></MagneticLink></div>
       </section>
       <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-symbol"><span/><span/><span/></span><span>openminde<span className="brand-ai">.ai</span></span></a><span>INDEPENDENT BY NATURE. INTELLIGENT BY DESIGN.</span><a href="https://github.com/yazoniplay" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a><span>© 2026 OPENMINDE AI</span></footer>
     </main>
