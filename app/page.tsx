@@ -62,10 +62,10 @@ function ParticleField() {
   return <canvas ref={canvasRef} className="particle-field" aria-hidden="true" />;
 }
 
-function MagneticLink({ children, href, className="" }: { children:React.ReactNode; href:string; className?:string }) {
+function MagneticLink({ children, href, className="", target, rel }: { children:React.ReactNode; href:string; className?:string; target?:string; rel?:string }) {
   const ref=useRef<HTMLAnchorElement>(null);
   const [offset,setOffset]=useState({x:0,y:0});
-  return <a ref={ref} href={href} className={className} onMouseMove={e=>{const r=ref.current?.getBoundingClientRect();if(r)setOffset({x:(e.clientX-r.left-r.width/2)*.12,y:(e.clientY-r.top-r.height/2)*.12});}} onMouseLeave={()=>setOffset({x:0,y:0})} style={{transform:`translate3d(${offset.x}px,${offset.y}px,0)`}}>{children}</a>;
+  return <a ref={ref} href={href} className={className} target={target} rel={rel} onMouseMove={e=>{const r=ref.current?.getBoundingClientRect();if(r)setOffset({x:(e.clientX-r.left-r.width/2)*.12,y:(e.clientY-r.top-r.height/2)*.12});}} onMouseLeave={()=>setOffset({x:0,y:0})} style={{transform:`translate3d(${offset.x}px,${offset.y}px,0)`}}>{children}</a>;
 }
 
 export default function Home() {
