@@ -174,6 +174,41 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 @media(max-width:800px){.product-section{padding-block:58px}#hookengine.product-section{padding-block:58px}#hookengine .hooks{grid-template-columns:1fr}#hookengine .hooks>svg{height:54px;transform:rotate(90deg)}}
 @media(prefers-reduced-motion:reduce){.snap-feature{transition:none}}
 
+
+/* Compact paired product showcase */
+.products-showcase{padding-block:92px;background:linear-gradient(180deg,#f8fcfd 0%,#eaf7fa 100%)}
+.products-intro{max-width:760px;margin-bottom:34px}.products-intro h2{font-size:clamp(32px,4.5vw,54px)}
+.products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.product-panel{min-width:0;border:1px solid #d5eaf0;border-radius:28px;padding:30px;background:#fff;box-shadow:0 22px 60px -38px #102b5060;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.product-panel:hover{transform:translateY(-5px);box-shadow:0 28px 65px -36px #102b5070}
+.product-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.product-label{margin:0 0 9px;color:#43839b;font-size:11px;line-height:1.3;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.product-top h2{font-size:clamp(29px,3vw,39px);line-height:1}
+.product-mark{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:#e6f6f8;color:#167fa6;font-size:25px}
+.product-description{min-height:74px;margin:18px 0 22px;color:#526b81;font-size:15px;line-height:1.65}
+.snap-points{display:grid;gap:10px}
+.snap-point{display:flex;align-items:flex-start;gap:13px;padding:13px 14px;border:1px solid #e3eff2;border-radius:16px;background:#f8fcfd}
+.point-icon{flex:none;display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#dff3f6;color:#167fa6;font:700 11px Sora,sans-serif}
+.snap-point h3{font-size:15px;letter-spacing:-.02em;margin:1px 0 4px}
+.snap-point p{margin:0;color:#61778a;font-size:13px;line-height:1.5}
+.product-link{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:13px 16px;border-radius:13px;background:#102b50;color:white;font-size:13px;font-weight:800;transition:background .2s,transform .2s}
+.product-link:hover{background:#167fa6;transform:translateY(-2px)}
+.hook-panel{background:#102b50;color:#fff;border-color:#102b50}
+.hook-panel .product-label{color:#8edce5}.hook-panel .product-mark{background:#ffffff16;color:#9be5e8}
+.hook-panel .product-description{color:#c6dce7}
+.hook-demo{padding:15px;border:1px solid #ffffff20;border-radius:19px;background:#ffffff0b}
+.hook-source{display:flex;align-items:center;gap:9px;padding:12px 13px;border-radius:12px;background:#ffffff12;color:#e8f7fa;font-size:12px;font-weight:700}
+.source-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#20bfc0;box-shadow:0 0 0 4px #20bfc025}
+.source-lines{margin-left:auto;color:#8ab9c7;font-size:9px;white-space:nowrap}
+.hook-output{margin-top:12px}
+.hook-panel .tabs{gap:4px;padding:4px;margin:0 0 9px;border-radius:12px;background:#ffffff10}
+.hook-panel .tabs button{padding:9px 5px;border-radius:9px;font-size:11px}
+.hook-panel .tabs button[aria-pressed=true]{background:#20bfc0;color:#102b50}
+.hook-panel #out{min-height:168px;padding:17px;border-radius:13px;font-size:13px;line-height:1.65;white-space:pre-line}
+.hook-note{margin:12px 0 0;color:#a8c9d7;font-size:11px;line-height:1.5}
+@media(max-width:820px){.products-showcase{padding-block:65px}.products-grid{grid-template-columns:1fr;gap:16px}.product-panel{padding:24px}.product-description{min-height:0}.products-intro{margin-bottom:25px}}
+@media(prefers-reduced-motion:reduce){.product-panel,.product-link{transition:none}}
+
 </style>
 <div id="bar"></div>
 <div class="navbox"><div class="wrap"><nav><a class="logo" href="#top">OpenMinde</a><a href="#snapstudy">Products</a><a href="#agents">What we do</a><a href="#mission">Mission</a><a href="#team">Team</a><a class="pill" href="#partner">Get in touch</a></nav></div></div>
@@ -183,7 +218,7 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 <div class="acts"><span class="badge"><i></i>AI products, built with purpose</span><div class="br"></div><a class="pill" href="#snapstudy">Explore our products</a><a class="pill alt" href="#team">Meet the team</a></div>
 </div></header>
 <main>
-<div class="wave-divider ice" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="make"><div class="wrap"><div class="intro reveal"><h2>Technology with a clear job to do.</h2><p>We build focused AI products and useful digital tools around real tasks people want to make simpler.</p></div>
+<section id="make"><div class="wrap"><div class="intro reveal"><h2>Technology with a clear job to do.</h2><p>We build focused AI products and useful digital tools around real tasks people want to make simpler.</p></div>
 <div class="two">
 <article class="card tilt reveal"><div class="stage" aria-hidden="true"><svg viewBox="0 0 440 190"><path class="flowline" d="M60 95C140 20 150 20 220 95S300 170 380 95"/><path class="flowline" d="M60 95C140 170 150 170 220 95S300 20 380 95"/><g fill="#102b50"><circle cx="60" cy="95" r="17"/><circle cx="380" cy="95" r="17"/></g><circle cx="220" cy="95" r="28" fill="#20bfc0"><animate attributeName="r" values="24;32;24" dur="2.4s" repeatCount="indefinite"/></circle></svg></div><h3>AI agents and automation</h3><p>Connected steps and AI-assisted workflows designed to reduce repetitive work and make useful tasks easier to complete.</p></article>
 <article class="card tilt reveal"><div class="stage" aria-hidden="true"><div class="tpl"><i></i><i></i><i></i><i></i></div><div class="tpl"><i></i><i></i><i></i><i></i></div><div class="tpl"><i></i><i></i><i></i><i></i></div></div><h3>Digital tools and templates</h3><p>Focused software that turns a specific, time-consuming task into a simpler and more understandable experience.</p></article>
@@ -191,20 +226,31 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 <div class="wave-divider white" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="agents" style="padding-top:0"><div class="wrap"><div class="intro reveal"><h2>Useful automation, thoughtfully applied.</h2><p>We explore how AI-assisted workflows can support research, planning, writing and organisation. Each workflow starts with a task worth making simpler.</p></div>
 <div class="hub reveal" aria-hidden="true"><div class="core">Your day</div><div class="ring"><span style="--a:0deg"><em>Plan</em></span><span style="--a:72deg"><em>Write</em></span><span style="--a:144deg"><em>Research</em></span><span style="--a:216deg"><em>Organize</em></span><span style="--a:288deg"><em>Learn</em></span></div></div>
 <p class="fine" style="text-align:center">Illustrative examples of everyday workflows</p></div></section>
-<div class="wave-divider ice" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="snapstudy" class="snap-section product-section"><div class="wrap">
-<div class="snaphead reveal"><div class="intro"><p class="kick">A product we're building</p><h2>SnapStudy</h2><p>Turn your study material into a clearer, more active way to learn. Less time organising notes, more time understanding them.</p></div></div>
-<div class="snap-grid">
-<article class="snap-feature reveal"><span class="snap-icon">✳</span><h3>Understand the material</h3><p>Turn notes and learning material into clear summaries and connected ideas.</p></article>
-<article class="snap-feature reveal"><span class="snap-icon">↗</span><h3>Practise what matters</h3><p>Use flashcards, quizzes and practice tests to check what you actually remember.</p></article>
-<article class="snap-feature reveal"><span class="snap-icon">⌁</span><h3>Build a study habit</h3><p>Keep track of progress with goals, levels and small reasons to stay consistent.</p></article>
+<section class="products-showcase" id="products"><div class="wrap">
+<div class="intro reveal products-intro"><p class="kick">What we're building</p><h2>Two products. One focus: useful tools.</h2><p>Focused software designed around real tasks — not features for the sake of features.</p></div>
+<div class="products-grid">
+<article id="snapstudy" class="product-panel snap-panel reveal">
+<div class="product-top"><div><p class="product-label">Learning · In development</p><h2>SnapStudy</h2></div><span class="product-mark" aria-hidden="true">✳</span></div>
+<p class="product-description">Turn your study material into a clearer, more active way to learn. Spend less time organising notes and more time understanding them.</p>
+<div class="snap-points">
+<div class="snap-point"><span class="point-icon">01</span><div><h3>Understand</h3><p>Turn notes into clear summaries and connected ideas.</p></div></div>
+<div class="snap-point"><span class="point-icon">02</span><div><h3>Practise</h3><p>Use flashcards, quizzes and practice tests to check what you remember.</p></div></div>
+<div class="snap-point"><span class="point-icon">03</span><div><h3>Make progress</h3><p>Build a steady study habit with goals and progress tracking.</p></div></div>
 </div>
-<div class="snap-foot reveal"><span>Designed to make studying feel more manageable.</span><a class="pill" href="https://yazoniplay.github.io/snapstudy/" target="_blank" rel="noopener">Explore SnapStudy ↗</a></div>
-</div></section>
-<div class="wave-divider navy" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section class="dark product-section" id="hookengine"><div class="wrap"><div class="intro reveal"><h2>HookEngine. One source in, three formats out.</h2><p>A Chrome extension that transforms articles and YouTube videos into content starting points for X, LinkedIn and TikTok.</p></div>
-<div class="hooks reveal"><div class="src">Article or YouTube video<i></i><i></i><i></i></div>
-<svg viewBox="0 0 120 130" preserveAspectRatio="none" aria-hidden="true"><path class="flowline" d="M0 65C60 65 60 15 120 15M0 65H120M0 65C60 65 60 115 120 115"/></svg>
-<div><div class="tabs"><button data-k="x" aria-pressed="true">X thread</button><button data-k="l" aria-pressed="false">LinkedIn post</button><button data-k="t" aria-pressed="false">TikTok hooks</button></div><div id="out"></div></div></div>
-<p class="fine">Example source: an article about planning your week. These samples were written for this page and are not live HookEngine output.</p></div></section>
+<a class="product-link" href="https://yazoniplay.github.io/snapstudy/" target="_blank" rel="noopener">Explore SnapStudy <span>↗</span></a>
+</article>
+<article id="hookengine" class="product-panel hook-panel reveal">
+<div class="product-top"><div><p class="product-label">Creator tools · Chrome extension</p><h2>HookEngine</h2></div><span class="product-mark" aria-hidden="true">⌁</span></div>
+<p class="product-description">Turn an article or YouTube video into content starting points for X, LinkedIn and TikTok.</p>
+<div class="hook-demo">
+<div class="hook-source"><span class="source-dot"></span><span>One article or video</span><span class="source-lines">━━━━　━━━━</span></div>
+<div class="hook-output">
+<div class="tabs"><button data-k="x" aria-pressed="true">X thread</button><button data-k="l" aria-pressed="false">LinkedIn</button><button data-k="t" aria-pressed="false">TikTok</button></div>
+<div id="out"></div>
+</div></div>
+<p class="hook-note">Illustrative example written for this page — not live product output.</p>
+</article>
+</div></div></section>
 <div class="wave-divider ice" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="mission"><div class="wrap"><p class="kick">Our mission</p><p class="say" id="say">We build practical technology that gives people more room to learn, create and do meaningful work.</p></div></section>
 <div class="wave-divider ice" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="values" style="padding-top:0"><div class="wrap"><div class="intro reveal"><h2>What we strive for.</h2><p>The standards we want our work to meet.</p></div><div class="two">
 <article class="card tilt reveal"><h3>Useful first</h3><p>Every product should solve a real problem. A clever feature only earns its place if it helps someone.</p></article>
