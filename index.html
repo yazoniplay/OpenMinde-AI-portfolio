@@ -175,6 +175,17 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 @media(prefers-reduced-motion:reduce){.snap-feature{transition:none}}
 
 
+
+/* Product card spacing and a compact, consistent roadmap */
+.snap-card{padding-top:46px}
+.snap-card .product-stage{margin-top:8px}
+#future{padding-block:92px}
+#future .intro{margin-bottom:34px}
+#future .card{min-height:145px;display:flex;flex-direction:column;justify-content:center}
+#future .card h3{margin-bottom:12px}
+#future .card p{font-size:15px;line-height:1.65}
+@media(max-width:800px){.snap-card{padding-top:30px}#future{padding-block:64px}#future .card{min-height:0}}
+
 /* Compact paired product showcase */
 .products-showcase{padding-block:92px;background:linear-gradient(180deg,#f8fcfd 0%,#eaf7fa 100%)}
 .products-intro{max-width:760px;margin-bottom:34px}.products-intro h2{font-size:clamp(32px,4.5vw,54px)}
@@ -313,13 +324,13 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 <article class="card tilt reveal"><h3>Honest about AI</h3><p>We want to be clear about what our AI can do and where it can get things wrong.</p></article>
 <article class="card tilt reveal"><h3>Always improving</h3><p>We aim to listen, learn and make each version better than the last.</p></article>
 </div></div></section>
-<div class="wave-divider navy" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section class="dark" id="future"><div class="wrap"><div class="intro reveal"><h2>What we are working towards.</h2><p>We are focused on making our existing products more useful, learning from real use and developing new tools around problems worth solving.</p></div>
-<ol class="road" id="road">
-<li class="reveal"><h3>Make our products great</h3><p>Keep improving SnapStudy and HookEngine, guided by the people who use them.</p></li>
-<li class="reveal"><h3>Grow what we offer</h3><p>Develop more AI agents, automations, tools and templates around real needs.</p></li>
-<li class="reveal"><h3>Build with purpose</h3><p>Choose new projects based on real needs, not the pressure to ship more features.</p></li>
-<li class="reveal"><h3>Earn trust over time</h3><p>Make products dependable, communicate clearly and improve through feedback.</p></li>
-</ol></div></section>
+<div class="wave-divider navy" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="future"><div class="wrap"><div class="intro reveal"><h2>What we are working towards.</h2><p>Our next steps are focused on making the products stronger, growing carefully and building things people genuinely need.</p></div>
+<div class="two" id="road">
+<article class="card tilt reveal"><h3>Make our products great</h3><p>Keep improving SnapStudy and HookEngine through thoughtful updates and feedback from the people who use them.</p></article>
+<article class="card tilt reveal"><h3>Grow what we offer</h3><p>Develop more useful AI tools, automations and templates — each built around a clear purpose.</p></article>
+<article class="card tilt reveal"><h3>Build with purpose</h3><p>Choose projects because they solve meaningful problems, not simply because we can add another feature.</p></article>
+<article class="card tilt reveal"><h3>Earn trust over time</h3><p>Make our products dependable, communicate honestly and keep improving the experience.</p></article>
+</div></div></section>
 <div class="wave-divider ice" aria-hidden="true"><canvas class="wave-canvas"></canvas></div><section id="team"><div class="wrap"><div class="intro reveal"><h2>The people behind OpenMinde.</h2><p>A small, hands-on team focused on building and improving useful products.</p></div><div class="two team-grid">
 <article class="card person reveal"><div class="person-rule"></div><div class="person-meta">Founder</div><h3>Yazan Mahmoud</h3><p>Product direction and company development.</p></article>
 <article class="card person reveal"><div class="person-rule"></div><div class="person-meta">Manager</div><h3>Issam Abuwarda</h3><p>Team coordination and operations.</p></article>
