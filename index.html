@@ -1,4 +1,24 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Transparent wave overlays: the page section underneath supplies the background */
+.wave-divider{background:transparent!important}
+.wave-divider.ice,.wave-divider.white,.wave-divider.navy{--wave-base:transparent}
+.wave-canvas{background:transparent}
+.snap-card{padding-top:58px}
+.snap-card .product-stage{margin-top:8px}
+.snap-demo{margin-top:19px;padding:15px 16px 13px;border:1px solid #e0edf1;border-radius:16px;background:#f7fbfc}
+.snap-demo-head{display:flex;justify-content:space-between;gap:8px;color:#7190a0;font:800 9px Manrope,sans-serif;letter-spacing:.1em}
+.snap-question{margin-top:12px;color:#173b5b;font:600 14px/1.45 Sora,sans-serif}
+.snap-answer{margin-top:10px;padding:10px 11px;border-radius:10px;background:#e4f5f2;color:#176d6b;font-size:12px;line-height:1.5;animation:snapAnswerIn .25s ease-out}
+.snap-reveal{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding:9px 11px;border-radius:10px;background:#e8f2f5;color:#27566e;font:800 11px Manrope,sans-serif}
+.snap-reveal:hover{background:#dceef2}
+.snap-reveal span{font-size:14px}
+.snap-progress{height:4px;margin-top:12px;border-radius:9px;background:#e0eaee;overflow:hidden}
+.snap-progress i{display:block;width:34%;height:100%;border-radius:9px;background:linear-gradient(90deg,#167fa6,#20bfc0)}
+@keyframes snapAnswerIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.snap-card{padding-top:42px}.snap-demo{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.snap-answer{animation:none}}
+
+</style></head><body>
 <title>OpenMinde — Practical AI products</title>
 <meta name="description" content="OpenMinde builds practical AI products for learning, creating and useful automation.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -305,6 +325,13 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 </div>
 <h3>SnapStudy</h3><p>Make studying more active. Turn your material into clear summaries, flashcards and practice tests — all in one focused study space.</p>
 <div class="product-tags"><span>Smart summaries</span><span>Flashcards</span><span>Practice tests</span></div>
+<div class="snap-demo" aria-label="Interactive SnapStudy flashcard preview">
+<div class="snap-demo-head"><span>QUICK REVIEW</span><span> BIOLOGY · 03 / 10</span></div>
+<div class="snap-question">What do plants produce during photosynthesis?</div>
+<div class="snap-answer" id="snap-answer" hidden>Glucose — a sugar plants use for energy and growth.</div>
+<button class="snap-reveal" id="snap-reveal" type="button" aria-expanded="false">Reveal answer <span>↓</span></button>
+<div class="snap-progress"><i></i></div>
+</div>
 <a class="product-action" href="https://yazoniplay.github.io/snapstudy/" target="_blank" rel="noopener">Explore SnapStudy <span>↗</span></a>
 </article>
 <article id="hookengine" class="card tilt reveal product-card hook-card">
@@ -348,11 +375,19 @@ const ctx=canvas.getContext('2d'),rect=canvas.getBoundingClientRect(),d=Math.min
 if(!w||!h)return;
 if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
 ctx.setTransform(d,0,0,d,0,0);waveAmp+=(mouseX-waveAmp)*.04;ctx.clearRect(0,0,w,h);
-[['#a8e5f2',.74,.9],['#20bfc0',.81,.55],['#167fa6',.87,.6],['#102b50',.95,.1]].forEach(([col,y,a],i)=>{ctx.beginPath();ctx.moveTo(0,h);
-for(let x=0;x<=w+12;x+=12)ctx.lineTo(x,h*y+Math.sin(x/(150+i*40)+t/(900+i*250)+i*2)*(20+waveAmp*24)+Math.sin(x/67-t/1300+i)*7);
-ctx.lineTo(w,h);ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fill()});
-const base=getComputedStyle(canvas.parentElement).getPropertyValue('--wave-base').trim()||'#eef9fd';
-ctx.globalAlpha=1;const f=ctx.createLinearGradient(0,h-70,0,h);f.addColorStop(0,'rgba(238,249,253,0)');f.addColorStop(1,base);ctx.fillStyle=f;ctx.fillRect(0,h-70,w,70);
+const layers=[['#a8e5f2',.74,.9],['#20bfc0',.81,.55],['#167fa6',.87,.6],['#102b50',.95,.1]];
+const yAt=(x,i)=>{const y=layers[i][1];return h*y+Math.sin(x/(150+i*40)+t/(900+i*250)+i*2)*(20+waveAmp*24)+Math.sin(x/67-t/1300+i)*7};
+if(canvas===document.getElementById('sea')){
+layers.forEach(([col,y,a],i)=>{ctx.beginPath();ctx.moveTo(0,h);for(let x=0;x<=w+12;x+=12)ctx.lineTo(x,yAt(x,i));ctx.lineTo(w,h);ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fill()});
+}else{
+layers.forEach(([col,,a],i)=>{
+ctx.beginPath();for(let x=0;x<=w+12;x+=8)ctx.lineTo(x,yAt(x,i));
+if(i<layers.length-1){for(let x=w+12;x>=0;x-=8)ctx.lineTo(x,yAt(x,i+1))}
+else{for(let x=w+12;x>=0;x-=8)ctx.lineTo(x,yAt(x,i)+24)}
+ctx.closePath();ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fill();
+});
+}
+ctx.globalAlpha=1;
 }
 function renderWaves(t){waveCanvases.forEach(c=>drawWaves(c,t));if(!calm)requestAnimationFrame(renderWaves)}
 function resizeWaves(){waveCanvases.forEach(c=>drawWaves(c,performance.now()))}
@@ -375,6 +410,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 // reveals: content stays visible unless an animation is running
 if(!calm){const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:600,delay:n++*60,fill:'backwards',easing:'ease-out'})})},{threshold:.1});$('.reveal').forEach(e=>io.observe(e));
 if(matchMedia('(hover: hover)').matches){$('.pill').forEach(el=>{el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`};el.onpointerleave=()=>el.style.transform=''})}}
+// SnapStudy flashcard preview
+const snapReveal=document.getElementById('snap-reveal'),snapAnswer=document.getElementById('snap-answer');
+snapReveal.onclick=()=>{const open=snapReveal.getAttribute('aria-expanded')!=='true';snapReveal.setAttribute('aria-expanded',String(open));snapAnswer.hidden=!open;snapReveal.innerHTML=open?'Hide answer <span>↑</span>':'Reveal answer <span>↓</span>'};
 // HookEngine demo with typing
 const S={x:"1/ Your week feels full before it starts.\n\n2/ Pick three outcomes that matter.\n\n3/ Block time for those first. Fit the rest around them.",l:"I used to plan my week as one long to-do list.\n\nA better start: choose three outcomes, give each a time block, then add the small tasks.\n\nWhat are your three this week?",t:"• Your to-do list isn't a plan.\n\n• Try this before you open your inbox on Monday.\n\n• Three outcomes. That's the whole trick."};
 const out=document.getElementById('out'),bs=$('.tabs button');let timer;
