@@ -138,6 +138,38 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 .end{padding:52px 18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Extended ocean language across the full page */
+.wave-divider{height:clamp(54px,8vw,112px);position:relative;overflow:hidden;line-height:0;margin-top:-1px;pointer-events:none}
+.wave-divider svg{display:block;width:100%;height:100%}
+.wave-divider path{transform-box:fill-box;transform-origin:center;animation:wave-drift 12s ease-in-out infinite alternate}
+.wave-divider path:nth-child(2){animation-duration:17s;animation-direction:alternate-reverse}
+.wave-divider path:nth-child(3){animation-duration:21s}
+@keyframes wave-drift{from{transform:translateX(-1.5%) scaleY(.94)}to{transform:translateX(1.5%) scaleY(1.06)}}
+.wave-divider.ice{background:var(--ice)}
+.wave-divider.white{background:#fff}
+.wave-divider.navy{background:var(--navy)}
+.wave-divider.ice path:first-child{fill:#d4f2f9}.wave-divider.ice path:nth-child(2){fill:#a8e5f2}.wave-divider.ice path:nth-child(3){fill:var(--ice)}
+.wave-divider.white path:first-child{fill:#d4f2f9}.wave-divider.white path:nth-child(2){fill:#c5edf4}.wave-divider.white path:nth-child(3){fill:#fff}
+.wave-divider.navy path:first-child{fill:#1a4770}.wave-divider.navy path:nth-child(2){fill:#167fa6}.wave-divider.navy path:nth-child(3){fill:var(--navy)}
+.snap-section{position:relative;overflow:hidden;background:linear-gradient(180deg,#dff5fa 0%,var(--ice) 42%,#e7f7fa 100%)}
+.snap-section:before,.snap-section:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px)}
+.snap-section:before{width:420px;height:160px;right:-150px;top:15%;background:#a8e5f255;transform:rotate(-18deg)}
+.snap-section:after{width:360px;height:140px;left:-140px;bottom:4%;background:#20bfc022;transform:rotate(15deg)}
+.snap-section .wrap{position:relative;z-index:1}
+.snaphead{display:block}.snaphead .intro{max-width:760px;margin-bottom:38px}
+.snap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.snap-feature{position:relative;min-height:230px;padding:30px;border:1px solid #ffffffd9;border-radius:26px;background:#ffffffc9;box-shadow:0 20px 55px -32px #102b5040;backdrop-filter:blur(12px);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.snap-feature:hover{transform:translateY(-7px);box-shadow:0 28px 60px -30px #102b5050}
+.snap-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#d8f3f7;color:var(--blue);font-size:25px;margin-bottom:26px}
+.snap-feature h3{font-size:21px;margin-bottom:12px}.snap-feature p{color:var(--mute);margin:0}
+.snap-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:30px;color:var(--mute);font-size:14px;font-weight:700}
+.team-grid .person{display:block;position:relative;padding-top:38px}
+.person-rule{position:absolute;top:0;left:32px;right:32px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.person-meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:10px}
+.team-grid .person h3{font-size:29px;margin-bottom:12px}.team-grid .person p{margin:0;color:var(--mute)}
+@media(max-width:800px){.snap-grid{grid-template-columns:1fr}.snap-feature{min-height:0;padding:24px}.snap-foot{align-items:flex-start;flex-direction:column}.team-grid .person h3{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.wave-divider path{animation:none}.snap-feature{transition:none}}
+
 </style>
 <div id="bar"></div>
 <div class="navbox"><div class="wrap"><nav><a class="logo" href="#top">OpenMinde</a><a href="#snapstudy">Products</a><a href="#agents">What we do</a><a href="#mission">Mission</a><a href="#team">Team</a><a class="pill" href="#partner">Get in touch</a></nav></div></div>
@@ -147,44 +179,43 @@ section{padding-block:68px}.hero{padding-block:130px 170px}
 <div class="acts"><span class="badge"><i></i>AI products, built with purpose</span><div class="br"></div><a class="pill" href="#snapstudy">Explore our products</a><a class="pill alt" href="#team">Meet the team</a></div>
 </div></header>
 <main>
-<section id="make"><div class="wrap"><div class="intro reveal"><h2>Technology with a clear job to do.</h2><p>We build focused AI products and useful digital tools around real tasks people want to make simpler.</p></div>
+<div class="wave-divider ice" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section id="make"><div class="wrap"><div class="intro reveal"><h2>Technology with a clear job to do.</h2><p>We build focused AI products and useful digital tools around real tasks people want to make simpler.</p></div>
 <div class="two">
 <article class="card tilt reveal"><div class="stage" aria-hidden="true"><svg viewBox="0 0 440 190"><path class="flowline" d="M60 95C140 20 150 20 220 95S300 170 380 95"/><path class="flowline" d="M60 95C140 170 150 170 220 95S300 20 380 95"/><g fill="#102b50"><circle cx="60" cy="95" r="17"/><circle cx="380" cy="95" r="17"/></g><circle cx="220" cy="95" r="28" fill="#20bfc0"><animate attributeName="r" values="24;32;24" dur="2.4s" repeatCount="indefinite"/></circle></svg></div><h3>AI agents and automation</h3><p>Connected steps and AI-assisted workflows designed to reduce repetitive work and make useful tasks easier to complete.</p></article>
 <article class="card tilt reveal"><div class="stage" aria-hidden="true"><div class="tpl"><i></i><i></i><i></i><i></i></div><div class="tpl"><i></i><i></i><i></i><i></i></div><div class="tpl"><i></i><i></i><i></i><i></i></div></div><h3>Digital tools and templates</h3><p>Focused software that turns a specific, time-consuming task into a simpler and more understandable experience.</p></article>
 </div></div></section>
-<section id="agents" style="padding-top:0"><div class="wrap"><div class="intro reveal"><h2>Useful automation, thoughtfully applied.</h2><p>We explore how AI-assisted workflows can support research, planning, writing and organisation. Each workflow starts with a task worth making simpler.</p></div>
+<div class="wave-divider white" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section id="agents" style="padding-top:0"><div class="wrap"><div class="intro reveal"><h2>Useful automation, thoughtfully applied.</h2><p>We explore how AI-assisted workflows can support research, planning, writing and organisation. Each workflow starts with a task worth making simpler.</p></div>
 <div class="hub reveal" aria-hidden="true"><div class="core">Your day</div><div class="ring"><span style="--a:0deg"><em>Plan</em></span><span style="--a:72deg"><em>Write</em></span><span style="--a:144deg"><em>Research</em></span><span style="--a:216deg"><em>Organize</em></span><span style="--a:288deg"><em>Learn</em></span></div></div>
 <p class="fine" style="text-align:center">Illustrative examples of everyday workflows</p></div></section>
-<section id="snapstudy"><div class="story" id="story"><div class="holder"><h2>SnapStudy</h2>
-<div class="phone" id="phone"><div class="screen"><div class="views"><div class="view on"><b>Scan notes</b><div class="sheet"><strong>Photosynthesis</strong><p>Plants make their own food using light.</p><p>They take in water and carbon dioxide.</p><p>They produce glucose and release oxygen.</p><p>It happens in the chloroplasts.</p><div class="scan"></div></div></div>
-<div class="view"><b>Your study set</b><div class="tile">Summary<small>Plants use light to make food.</small></div><div class="tile">Flashcards<small>Review key terms and ideas.</small></div><div class="tile">Quiz<small>Where does photosynthesis happen?</small></div><div class="tile">Practice test<small>Test what you remember.</small></div></div>
-<div class="view"><b>Flashcard</b><div class="flip"><div><span>What does a plant need for photosynthesis?</span><span>Light, water and carbon dioxide.</span></div></div></div>
-<div class="view"><b>Your progress</b><div class="chart"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:68%"></i><i style="--h:60%"></i><i style="--h:92%"></i></div><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><p class="cap">Example study week</p></div>
-<div class="view"><b>AI study tools</b><div class="tile">Knowledge maps<small>See how your material connects.</small></div><div class="tile">Adaptive practice<small>New practice and clear explanations.</small></div><div class="tile">Plan and focus<small>Spaces for planning and focus.</small></div></div>
-<div class="view"><b>Stay motivated</b><div class="tile">XP and levels<small>Level up as you study.</small></div><div class="tile">Daily quests<small>Plus achievements to unlock.</small></div><div class="tile">Study buddies<small>Chat privately and share images.</small></div></div>
+<div class="wave-divider ice" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section id="snapstudy" class="snap-section"><div class="wrap">
+<div class="snaphead reveal"><div class="intro"><p class="kick">A product we're building</p><h2>SnapStudy</h2><p>Turn your study material into a clearer, more active way to learn. Less time organising notes, more time understanding them.</p></div></div>
+<div class="snap-grid">
+<article class="snap-feature reveal"><span class="snap-icon">✳</span><h3>Understand the material</h3><p>Turn notes and learning material into clear summaries and connected ideas.</p></article>
+<article class="snap-feature reveal"><span class="snap-icon">↗</span><h3>Practise what matters</h3><p>Use flashcards, quizzes and practice tests to check what you actually remember.</p></article>
+<article class="snap-feature reveal"><span class="snap-icon">⌁</span><h3>Build a study habit</h3><p>Keep track of progress with goals, levels and small reasons to stay consistent.</p></article>
 </div>
-<div class="dots" id="dots"></div><a class="open" href="https://yazoniplay.github.io/snapstudy/" target="_blank" rel="noopener">Open SnapStudy</a></div></div>
-<div class="fine">Scroll or tap the dots. Example content.</div></div></div></section>
-<section class="dark" id="hookengine"><div class="wrap"><div class="intro reveal"><h2>HookEngine. One source in, three formats out.</h2><p>A Chrome extension that transforms articles and YouTube videos into content starting points for X, LinkedIn and TikTok.</p></div>
+<div class="snap-foot reveal"><span>Designed to make studying feel more manageable.</span><a class="pill" href="https://yazoniplay.github.io/snapstudy/" target="_blank" rel="noopener">Explore SnapStudy ↗</a></div>
+</div></section>
+<div class="wave-divider navy" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section class="dark" id="hookengine"><div class="wrap"><div class="intro reveal"><h2>HookEngine. One source in, three formats out.</h2><p>A Chrome extension that transforms articles and YouTube videos into content starting points for X, LinkedIn and TikTok.</p></div>
 <div class="hooks reveal"><div class="src">Article or YouTube video<i></i><i></i><i></i></div>
 <svg viewBox="0 0 120 130" preserveAspectRatio="none" aria-hidden="true"><path class="flowline" d="M0 65C60 65 60 15 120 15M0 65H120M0 65C60 65 60 115 120 115"/></svg>
 <div><div class="tabs"><button data-k="x" aria-pressed="true">X thread</button><button data-k="l" aria-pressed="false">LinkedIn post</button><button data-k="t" aria-pressed="false">TikTok hooks</button></div><div id="out"></div></div></div>
 <p class="fine">Example source: an article about planning your week. These samples were written for this page and are not live HookEngine output.</p></div></section>
-<section id="mission"><div class="wrap"><p class="kick">Our mission</p><p class="say" id="say">We build practical technology that gives people more room to learn, create and do meaningful work.</p></div></section>
-<section id="values" style="padding-top:0"><div class="wrap"><div class="intro reveal"><h2>What we strive for.</h2><p>The standards we want our work to meet.</p></div><div class="two">
+<div class="wave-divider ice" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section id="mission"><div class="wrap"><p class="kick">Our mission</p><p class="say" id="say">We build practical technology that gives people more room to learn, create and do meaningful work.</p></div></section>
+<div class="wave-divider ice" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section id="values" style="padding-top:0"><div class="wrap"><div class="intro reveal"><h2>What we strive for.</h2><p>The standards we want our work to meet.</p></div><div class="two">
 <article class="card tilt reveal"><h3>Useful first</h3><p>Every product should solve a real problem. A clever feature only earns its place if it helps someone.</p></article>
 <article class="card tilt reveal"><h3>Simple to use</h3><p>People should be able to open our tools and understand what to do next.</p></article>
 <article class="card tilt reveal"><h3>Honest about AI</h3><p>We want to be clear about what our AI can do and where it can get things wrong.</p></article>
 <article class="card tilt reveal"><h3>Always improving</h3><p>We aim to listen, learn and make each version better than the last.</p></article>
 </div></div></section>
-<section class="dark" id="future"><div class="wrap"><div class="intro reveal"><h2>What we are working towards.</h2><p>We are focused on making our existing products more useful, learning from real use and developing new tools around problems worth solving.</p></div>
+<div class="wave-divider navy" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section class="dark" id="future"><div class="wrap"><div class="intro reveal"><h2>What we are working towards.</h2><p>We are focused on making our existing products more useful, learning from real use and developing new tools around problems worth solving.</p></div>
 <ol class="road" id="road">
 <li class="reveal"><h3>Make our products great</h3><p>Keep improving SnapStudy and HookEngine, guided by the people who use them.</p></li>
 <li class="reveal"><h3>Grow what we offer</h3><p>Develop more AI agents, automations, tools and templates around real needs.</p></li>
 <li class="reveal"><h3>Build with purpose</h3><p>Choose new projects based on real needs, not the pressure to ship more features.</p></li>
 <li class="reveal"><h3>Earn trust over time</h3><p>Make products dependable, communicate clearly and improve through feedback.</p></li>
 </ol></div></section>
-<section id="team"><div class="wrap"><div class="intro reveal"><h2>The people behind OpenMinde.</h2><p>A small, hands-on team focused on building and improving useful products.</p></div><div class="two team-grid">
+<div class="wave-divider ice" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 42 C180 90 300 8 500 42 S820 100 1040 42 S1280 8 1440 48 V120 H0Z"/><path d="M0 62 C190 20 330 110 540 64 S850 18 1050 64 S1280 110 1440 58 V120 H0Z"/><path d="M0 82 C220 52 330 120 570 82 S850 50 1080 82 S1300 120 1440 80 V120 H0Z"/></svg></div><section id="team"><div class="wrap"><div class="intro reveal"><h2>The people behind OpenMinde.</h2><p>A small, hands-on team focused on building and improving useful products.</p></div><div class="two team-grid">
 <article class="card person reveal"><div class="person-rule"></div><div class="person-meta">Founder</div><h3>Yazan Mahmoud</h3><p>Product direction and company development.</p></article>
 <article class="card person reveal"><div class="person-rule"></div><div class="person-meta">Manager</div><h3>Issam Abuwarda</h3><p>Team coordination and operations.</p></article>
 </div></div></section>
@@ -207,19 +238,17 @@ addEventListener('resize',size);size();
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(c);
 addEventListener('pointermove',e=>mx=e.clientX/innerWidth);
 if(!calm)requestAnimationFrame(loop);
-// scroll: progress bar and phone story
-const bar=document.getElementById('bar'),views=$('.view'),phone=document.getElementById('phone'),story=document.getElementById('story'),holder=story.querySelector('.holder');let cur=-1;
-const N=views.length,range=()=>Math.max(1,story.offsetHeight-holder.offsetHeight),pin=()=>parseFloat(getComputedStyle(holder).top)||82;
-const dots=views.map((v,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Screen '+(i+1)+': '+v.querySelector('b').textContent);d.onclick=()=>scrollTo({top:story.getBoundingClientRect().top+scrollY-pin()+range()*(i+.5)/N,behavior:calm?'auto':'smooth'});document.getElementById('dots').append(d);return d});
-const say=document.getElementById('say'),road=document.getElementById('road'),hero=document.querySelector('.hero .wrap');
-say.innerHTML=say.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');const words=[...say.children];if(!calm)say.classList.add('live');
+// Scroll progress, mission word animation and roadmap progress
+const bar=document.getElementById('bar'),say=document.getElementById('say'),road=document.getElementById('road'),hero=document.querySelector('.hero .wrap');
+say.innerHTML=say.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+const words=[...say.children];if(!calm)say.classList.add('live');
 function onScroll(){
 bar.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
-const a=say.getBoundingClientRect(),q=(innerHeight*.85-a.top)/(a.height+innerHeight*.3);words.forEach((w,i)=>w.classList.toggle('lit',i<q*words.length));
+const a=say.getBoundingClientRect(),q=(innerHeight*.85-a.top)/(a.height+innerHeight*.3);
+words.forEach((w,i)=>w.classList.toggle('lit',i<q*words.length));
 if(!calm){const r=road.getBoundingClientRect();road.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)));
 if(scrollY<innerHeight){hero.style.transform='translateY('+scrollY*.28+'px) scale('+(1-scrollY/innerHeight*.12)+')';hero.style.opacity=1-scrollY/innerHeight*.9}}
-const p=(pin()-story.getBoundingClientRect().top)/range(),best=Math.max(0,Math.min(N-1,Math.floor(p*N)));
-if(best!==cur){cur=best;views.forEach((v,i)=>{v.classList.toggle('on',i===best);v.classList.toggle('past',i<best);v.inert=i!==best});dots.forEach((d,i)=>d.setAttribute('aria-pressed',i===best));if(!calm)phone.style.transform='rotate('+[0,2,-2,0,2,-2][best]+'deg)'}}
+}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 // reveals: content stays visible unless an animation is running
 if(!calm){const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:600,delay:n++*60,fill:'backwards',easing:'ease-out'})})},{threshold:.1});$('.reveal').forEach(e=>io.observe(e));
